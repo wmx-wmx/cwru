@@ -13,9 +13,7 @@
 52 维手工特征（时域 10 + 频域 10 + 包络域 32）、四种划分协议、三类模型、四个分析任务
 （EDA / 分类 / 回归 / 聚类），全部在 CWRU 12 kHz 驱动端数据上跑通，结果与图已提交在仓库里。
 
-<!-- CI 徽章：把 <你的用户名>/<仓库名> 换成实际值后取消注释
-[![CI](https://github.com/<你的用户名>/<仓库名>/actions/workflows/ci.yml/badge.svg)](https://github.com/<你的用户名>/<仓库名>/actions/workflows/ci.yml)
--->
+[![CI](https://github.com/wmx-wmx/cwru/actions/workflows/ci.yml/badge.svg)](https://github.com/wmx-wmx/cwru/actions/workflows/ci.yml)
 
 ---
 
@@ -79,7 +77,7 @@ Fig.1（0 HP）：内圈 162/324 Hz 对 BPFI 162.19/324.38；外圈 107/215 Hz �
 数据**已随仓库提交**（48 个 .mat，141 MB），clone 下来就能直接跑，不需要额外下载。
 
 ```bash
-git clone --depth 1 <你的仓库地址> && cd cwru-bearing   # 仓库约 145 MB，--depth 1 可省一半时间
+git clone --depth 1 https://github.com/wmx-wmx/cwru.git && cd cwru-bearing   # 仓库约 145 MB，--depth 1 可省一半时间
 pip install -r requirements.txt
 
 python src/check_data.py      # ① 核验数据完整性（文件数、点数、通道、理论频率）

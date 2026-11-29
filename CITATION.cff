@@ -9,6 +9,7 @@ version: 1.0.0
 date-released: "2026-11-29"
 license: MIT
 type: software
+repository-code: "https://github.com/wmx-wmx/cwru"
 keywords:
   - bearing fault diagnosis
   - condition monitoring

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 生成 ICML 风格报告（docx）：双栏、10pt Times、US Letter。
  * 运行：node report/build_docx.js
  * 输出：report/CWRU_bearing_report.docx
@@ -179,7 +179,7 @@ const front = [
   new Paragraph({
     alignment: AlignmentType.CENTER,
     spacing: { before: 0, after: 220 },
-    children: [run("Code and data: https://github.com/[your-account]/cwru-bearing", { size: 17 })],
+    children: [run("Code and data: https://github.com/wmx-wmx/cwru", { size: 17 })],
   }),
   new Paragraph({
     alignment: AlignmentType.CENTER,
@@ -501,7 +501,7 @@ const refs = [
   "[11] Harris, C. R., Millman, K. J., van der Walt, S. J., et al. Array programming with NumPy. Nature, 585:357\u2013362, 2020.",
   "[12] Virtanen, P., Gommers, R., Oliphant, T. E., et al. SciPy 1.0: fundamental algorithms for scientific computing in Python. Nature Methods, 17:261\u2013272, 2020.",
   "[13] McKinney, W. Data structures for statistical computing in Python. In Proceedings of the 9th Python in Science Conference, pp. 56\u201361, 2010.",
-  "[14] Project repository, with the feature table, all scripts and the 48 raw records: https://github.com/[your-account]/cwru-bearing",
+  "[14] Project repository, with the feature table, all scripts and the 48 raw records: https://github.com/wmx-wmx/cwru",
 ];
 
 const refBlocks = refs.map(
