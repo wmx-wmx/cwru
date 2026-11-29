@@ -1,4 +1,4 @@
-﻿# CWRU 轴承故障诊断：包络谱特征与跨工况泛化
+# CWRU 轴承故障诊断：包络谱特征与跨工况泛化
 
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.13-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -216,21 +216,26 @@ BSF  = (D/2d)·fr·(1 − ((d/D)cosα)²)        # 滚动体缺陷的冲击频�
 
 ## 报告与图表清单
 
-报告按 ICML 双栏 8–10 页写，逐节大纲在 [`report/outline.md`](report/outline.md)。
+**报告正文已写完**：`report/CWRU_bearing_report.docx`（可编辑）与 `report/CWRU_bearing_report.pdf`（8 页，ICML 双栏、10pt Times），由 `report/build_docx.js` 从 `figures/` 里的图自动生成（`node report/build_docx.js`，改文字后重跑即可）。正文 7 节 + 附录：Introduction、Related Work、Data、Method、Results（5.1–5.7）、Discussion、Conclusion、References（14 条，含 URL），6 张图 7 张表。占位符 `[your-account]`、`[xxxxxx]`、`[name@university.edu]` 需要替换成自己的仓库地址和学号姓名。
+
+逐节大纲与自查清单在 [`report/outline.md`](report/outline.md)。
 
 | 编号 | 内容 | 生成脚本 |
 |---|---|---|
 | Fig.1 | 四种状态的波形 / 幅值谱 / 包络谱（含谐波标注） | `make_figures.py` |
-| Fig.2 | 峭度、BPFO-SNR 随故障尺寸的变化 | `make_figures.py` |
-| Fig.3 | 留出文件的混淆矩阵（B2） | `exp_classify.py` |
-| Fig.4 | 跨负载 2-3→0-1 HP 的混淆矩阵（SVM 崩塌） | `exp_classify.py` |
-| Fig.5 | 故障尺寸回归：预测 vs 真实 | `exp_regress.py` |
-| Fig.6 | t-SNE：聚类结果 vs 真实类别 | `exp_cluster.py` |
+| Fig.2 | 留出文件的混淆矩阵（B2） | `exp_classify.py` |
+| Fig.3 | 跨负载 2-3→0-1 HP 的混淆矩阵（SVM 崩塌） | `exp_classify.py` |
+| Fig.4 | 故障尺寸回归：预测 vs 真实 | `exp_regress.py` |
+| Fig.5 | t-SNE：聚类结果 vs 真实类别 | `exp_cluster.py` |
 | Table 1 | 48 个文件的构成 | `data/file_map.csv` |
 | Table 2 | 四档转速下的理论故障频率 | `make_figures.py` |
 | Table 3 | 协议 A/B1/B2/C 的准确率与宏 F1 | `exp_classify.py` |
 | Table 4 | 绝对幅值 vs 尺度不变特征消融 | `exp_ablation.py` |
-| Table 5 | 轮廓系数、ARI、NMI | `exp_cluster.py` |
+| Table 5 | 包络谱峰位 vs 理论故障频率 | `make_figures.py` |
+| Table 6 | 故障尺寸回归指标 | `exp_regress.py` |
+| Table 7 | 聚类：轮廓系数、ARI、NMI | `exp_cluster.py` |
+
+`figures/fig2_severity_trend.png`（峭度、BPFO-SNR 随尺寸变化）留在仓库里备用，报告正文为控页数未引用。
 
 ---
 
