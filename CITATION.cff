@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "如果这份代码对你的工作有帮助，请按下面的格式引用。"
+title: "CWRU Bearing Fault Diagnosis: Envelope-Spectrum Features and Cross-Load Generalization"
+abstract: >-
+  以 CWRU 12k 驱动端振动数据为对象，用 52 维手工特征（时域/频域/包络域）
+  完成故障类型分类、故障尺寸回归与无监督聚类，并用四种划分协议量化
+  "同记录内划分"与"跨工况外推"的差距。
+version: 1.0.0
+date-released: "2026-11-29"
+license: MIT
+type: software
+keywords:
+  - bearing fault diagnosis
+  - condition monitoring
+  - envelope spectrum
+  - cross-domain generalization
+  - machine learning
+authors:
+  - name: "CWRU Bearing Diagnosis Project contributors"
+references:
+  - type: article
+    title: "Rolling element bearing diagnostics—A tutorial"
+    authors:
+      - family-names: Randall
+        given-names: Robert B.
+      - family-names: Antoni
+        given-names: Jérôme
+    journal: "Mechanical Systems and Signal Processing"
+    volume: 25
+    issue: 2
+    start: 485
+    end: 520
+    year: 2011
+    doi: "10.1016/j.ymssp.2010.07.017"
+  - type: article
+    title: "Rolling element bearing diagnostics using the Case Western Reserve University data: A benchmark study"
+    authors:
+      - family-names: Smith
+        given-names: Wade A.
+      - family-names: Randall
+        given-names: Robert B.
+    journal: "Mechanical Systems and Signal Processing"
+    volume: 64-65
+    start: 100
+    end: 131
+    year: 2015
+    doi: "10.1016/j.ymssp.2015.04.021"

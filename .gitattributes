@@ -1,0 +1,17 @@
+# 统一用 LF，避免 Windows/macOS 协作时整文件 diff
+* text=auto eol=lf
+
+# 二进制文件不做行尾转换
+*.png binary
+*.jpg binary
+*.pdf binary
+*.mat binary
+*.docx binary
+*.xlsx binary
+*.pptx binary
+
+# 数据字典与结果表按文本处理，便于 review diff
+*.csv text eol=lf
+*.md  text eol=lf
+*.py  text eol=lf
+*.yml text eol=lf
