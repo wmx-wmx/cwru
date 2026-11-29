@@ -10,8 +10,11 @@
 *.xlsx binary
 *.pptx binary
 
-# 数据字典与结果表按文本处理，便于 review diff
+# CSV 按文本处理（LF），diff 才干净；因此 CHECKSUMS 只校验二进制的 .mat，
+# 不校验 features.csv（它是可重新生成的派生产物）。
 *.csv text eol=lf
+
 *.md  text eol=lf
 *.py  text eol=lf
 *.yml text eol=lf
+*.sha256 text eol=lf

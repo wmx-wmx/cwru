@@ -76,17 +76,27 @@ Fig.1（0 HP）：内圈 162/324 Hz 对 BPFI 162.19/324.38；外圈 107/215 Hz �
 
 ## 快速开始
 
+数据**已随仓库提交**（48 个 .mat，141 MB），clone 下来就能直接跑，不需要额外下载。
+
 ```bash
-git clone <你的仓库地址> && cd cwru-bearing
+git clone --depth 1 <你的仓库地址> && cd cwru-bearing   # 仓库约 145 MB，--depth 1 可省一半时间
 pip install -r requirements.txt
 
-python src/smoke_test.py      # ① 30 秒：合成数据自检，验证代码接线（不需要下载数据）
-python src/download_data.py   # ② 约 2 分钟：下载 48 个 .mat（141 MB）
+python src/check_data.py      # ① 核验数据完整性（文件数、点数、通道、理论频率）
+python src/smoke_test.py      # ② 30 秒：合成数据自检，验证代码接线
 python run_all.py             # ③ 约 3 分钟：提特征 → 画图 → 四个实验
 ```
 
+`download_data.py` 仍然保留：数据被误删、想换机器重取、或想核对官方源是否变更时用它（会跳过已存在的文件）。
+
 只想看结果、不打算重跑？直接读 `results/*.csv`、`results/SUMMARY.md` 和 `figures/*.png`——
 **这些都在仓库里**，clone 下来就能用。
+
+原始数据完整性可以单独校验（只校验 48 个 `.mat`，`features.csv` 是派生文件）：
+
+```bash
+cd data && sha256sum -c CHECKSUMS.sha256      # Linux / macOS / Git Bash
+```
 
 `run_all.py` 支持分阶段：
 
@@ -118,10 +128,11 @@ cwru-bearing/
 ├─ .github/workflows/ci.yml # 语法 + 合成数据自检
 ├─ data/
 │  ├─ README.md             # 数据来源、许可、为什么是 48 个文件
+│  ├─ CHECKSUMS.sha256      # 48 个 .mat 的 SHA-256（原始数据完整性）
 │  ├─ file_map.csv          # 数据字典：file_id → 负载/故障类型/尺寸
 │  ├─ _official_labels.csv  # 官网 64 行原始标签表，用于复核
-│  ├─ raw/                  # .mat 原始数据（不进版本库）
-│  └─ processed/            # features.csv（不进版本库，脚本生成）
+│  ├─ raw/                  # 48 个 .mat 原始数据（141 MB，随仓库提交）
+│  └─ processed/            # features.csv（3423 × 59，随仓库提交）
 ├─ src/
 │  ├─ config.py             # 路径、采样率、切窗参数、轴承几何、转速
 │  ├─ cwru.py               # 故障频率公式、.mat 读取、切窗、52 维特征
@@ -144,6 +155,9 @@ cwru-bearing/
 ## 数据
 
 CWRU（Case Western Reserve University）轴承数据中心，12 kHz **驱动端**信号，6205-2RS JEM SKF 深沟球轴承。
+
+**48 个 .mat 文件随仓库提交**（`data/raw/`，141 MB），`data/processed/features.csv` 也在仓库里，
+所以 clone 之后不需要任何下载就能复现全部结果。`src/download_data.py` 保留用于重新获取或核对官方源。
 
 - **48 个文件**，12 个状态（正常 + 内圈/外圈/滚动体 × 0.007/0.014/0.021/0.028 in，外圈缺 0.028）× 4 档负载（0/1/2/3 HP）。
 - 外圈只用 **6 点钟（centered）** 那一组，避免把"故障位置"混进"故障类型"。
@@ -240,6 +254,8 @@ BSF  = (D/2d)·fr·(1 − ((d/D)cosα)²)        # 滚动体缺陷的冲击频�
   窗口数偏多（正常 828 vs 708–944），指标一律以宏 F1 为准。
 - **留出文件 = 留出工况**：CWRU 每个 (状态, 负载) 只有一条记录，B2 与 C 测的是同一件事的两个粒度。
 - **首次运行报错**：先跑 `python src/smoke_test.py` 排除环境问题，再看 traceback。
+- **仓库约 145 MB**（数据占 141 MB）：clone 慢就用 `git clone --depth 1`；如果不想把数据放进版本库，
+  可以删掉 `data/raw/*.mat` 并改用 `python src/download_data.py` 复原（`.gitignore` 里留了开关注释）。
 
 ---
 

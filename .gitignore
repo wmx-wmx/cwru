@@ -1,8 +1,10 @@
-# ---------- 数据（体积大，按需下载/生成，不进版本库） ----------
-data/raw/*
-!data/raw/.gitkeep
-data/processed/*
-!data/processed/.gitkeep
+# ---------- 数据 ----------
+# 原始 .mat 与特征表**随仓库提交**（作业要求 "contains the dataset"），
+# 因此不用忽略。若日后改为 Git LFS 或外链，把下面两行取消注释即可。
+# data/raw/*.mat
+# data/processed/features.csv
+data/raw/*.tmp
+data/processed/*.tmp
 
 # ---------- Python ----------
 __pycache__/

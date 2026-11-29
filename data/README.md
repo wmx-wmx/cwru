@@ -1,9 +1,18 @@
-# 数据说明
+﻿# 数据说明
 
-本目录**不包含原始振动数据**（141 MB 的 `.mat`），只放数据字典与生成脚本。克隆仓库后一条命令即可复原：
+**原始数据随仓库提交**：`raw/` 下 48 个 `.mat` 共 141 MB，`processed/features.csv` 也已提交，
+因此 clone 之后不需要联网就能复现全部结果。
+
+需要重新获取（文件被删、换机器、核对官方源是否变更）时：
 
 ```bash
-python src/download_data.py
+python src/download_data.py        # 已存在的文件会自动跳过；--force 强制重下
+```
+
+完整性校验：
+
+```bash
+cd data && sha256sum -c CHECKSUMS.sha256     # Linux / macOS / Git Bash
 ```
 
 ## 1. 来源
@@ -70,8 +79,12 @@ CWRU 允许数据用于研究与教学，但**不放弃版权**；本仓库的 M
 |---|---|
 | `file_map.csv` | 数据字典：`file_id, load_hp, fault_type, severity_in, class13`（48 行） |
 | `_official_labels.csv` | 从官网表格抓下来的完整标签表（64 行，含 3/12 点钟与未发布项），用于复核 |
-| `raw/` | 下载的 `.mat` 文件（不进版本库） |
-| `processed/features.csv` | 切窗 + 提特征的结果（不进版本库，由 `build_dataset.py` 生成） |
+| `CHECKSUMS.sha256` | 48 个 `.mat` 的 SHA-256，按 `sha256sum -c` 格式（派生文件不入校验） |
+| `raw/` | 48 个 `.mat` 原始振动数据（141 MB，已提交） |
+| `processed/features.csv` | 切窗 + 提特征的结果（3423 行 × 59 列，已提交；可用 `build_dataset.py` 重新生成） |
+
+`raw/` 里单个文件 0.9–14.8 MB，最大的是 `99.mat`（14.79 MB，正常基线满负载、采样时间长）。
+整体压缩率约 32%（zip 后 ≈45 MB），如果以后觉得仓库太肥，可以改成"只提交 zip + 首次运行时解压"。
 
 `file_map.csv` 的 `fault_type` 取 `normal / inner_race / outer_race / ball`，
 `class13` 是更细的 13 类（如 `inner_14` = 内圈 0.014"），`severity_in` 是故障直径（英寸，正常为 0）。
